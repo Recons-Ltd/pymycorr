@@ -5,9 +5,9 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](https://github.com/recons-ltd/pymycorr/blob/main/pyproject.toml)
 [![License](https://img.shields.io/github/license/recons-ltd/pymycorr)](https://github.com/recons-ltd/pymycorr/blob/main/LICENSE)
 
-Python client for reading and writing table data on the [MyCorr](https://space.mycorr.app) API using Apache Arrow for efficient data transfer.
+`pymycorr` is the official Python SDK for [Mycorr](https://mycorr.app). Read the latest version of a shared table or a fixed release into pandas or Polars. Upload a DataFrame as a new table using Apache Arrow.
 
-> **Note:** The production API is coming soon. Set `MYCORR_API_URL` to your endpoint if you have early access.
+[Python SDK guide](https://docs.mycorr.app/developers/python.html) · [Open Mycorr](https://space.mycorr.app)
 
 ## Installation
 
@@ -17,7 +17,7 @@ pip install pymycorr
 
 ## Configuration
 
-Set your API token and (optionally) the API URL as environment variables:
+[Create a personal access token](https://docs.mycorr.app/developers/tokens.html) and set it in your environment:
 
 ```bash
 export MYCORR_API_TOKEN="your-api-token"
@@ -29,7 +29,7 @@ Or create a `.env` file in your project root:
 MYCORR_API_TOKEN=your-api-token
 ```
 
-The client automatically loads from environment variables and `.env` files.
+Keep `.env` out of version control. The client connects to `https://space.mycorr.app` by default. Set `MYCORR_API_URL` only if you use a different endpoint.
 
 ## Quick Start
 
@@ -79,7 +79,7 @@ edit access through a share alone is not enough. Before sending any data the
 client asks the server whether the upload would be accepted, so a refusal
 (wrong organization, no storage left, too many uploads) is raised immediately
 rather than after the upload. Column types are converted server-side to the
-nearest MyCorr type; a conversion that loses information is reported as a
+nearest Mycorr type. A conversion that loses information is reported as a
 `MyCorrDataWarning`.
 
 ### Progress Display
@@ -99,14 +99,14 @@ df = client.get_table("table-id", progress=False)
 
 ## API Reference
 
-### MyCorr
+### `MyCorr`
 
 #### `__init__(url=None, token=None, env_file=None, progress="auto")`
 
 Initialize the client.
 
 - `url`: API base URL (optional). Falls back to `MYCORR_API_URL` env var, then default.
-- `token`: Authentication token (Bearer token from MyCorr UI). Falls back to `MYCORR_API_TOKEN` env var or `.env` file.
+- `token`: Personal access token from Mycorr. Falls back to `MYCORR_API_TOKEN` env var or `.env` file.
 - `env_file`: Path to custom `.env` file (optional).
 - `progress`: Show download progress. `True` always shows, `False` never shows, `"auto"` (default) shows in interactive environments.
 
